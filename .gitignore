@@ -1,21 +1,23 @@
 # Dependencies
 node_modules/
 
-# Env & secrets
+# Secrets — DO NOT COMMIT
 .env
 .env.*
 !.env.example
 config/serviceAccountKey.json
+-Copy.env
+- Copy.env
+*.env
 
 # Duplicates
 seed - Copy/
--Copy.env
 
 # Logs
 npm-debug.log*
 *.log
 
-# OS files
+# OS
 .DS_Store
 Thumbs.db
 
