@@ -1,16 +1,19 @@
 # Dependencies
 node_modules/
 
-# Environment variables
+# Env & secrets
 .env
-
-# Firebase service account key (NEVER commit this)
+.env.*
+!.env.example
 config/serviceAccountKey.json
-serviceAccountKey.json
+
+# Duplicates
+seed - Copy/
+-Copy.env
 
 # Logs
-*.log
 npm-debug.log*
+*.log
 
 # OS files
 .DS_Store
