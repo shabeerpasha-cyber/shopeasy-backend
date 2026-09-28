@@ -7,7 +7,7 @@ const path = require('path');
 const fs = require('fs');
 
 // Path to the service account key
-const serviceAccountPath = path.join(__dirname, 'serviceAccountKey.json');
+const serviceAccountPath = path.join(__dirname, '..', 'serviceAccountKey.json');
 
 // Make sure the key exists before starting
 if (!fs.existsSync(serviceAccountPath)) {
