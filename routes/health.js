@@ -7,10 +7,10 @@ const express = require('express');
 const router = express.Router();
 const { db, COLLECTIONS } = require('../config/firebase');
 
-// Simple status endpoint
-router.get('/health', async (req, res) => {
+// GET /api/health
+router.get('/', async (req, res) => {
     try {
-        // Optional: test Firestore connection with a quick read
+        // Test Firestore connection with a quick read
         await db.collection(COLLECTIONS.PRODUCTS).limit(1).get();
 
         res.json({
@@ -27,17 +27,6 @@ router.get('/health', async (req, res) => {
             error: error.message,
         });
     }
-});
-
-// Root endpoint
-router.get('/', (req, res) => {
-    res.json({
-        name: 'ShopEasy API',
-        version: '1.0.0',
-        endpoints: {
-            health: 'GET /api/health',
-        },
-    });
 });
 
 module.exports = router;
