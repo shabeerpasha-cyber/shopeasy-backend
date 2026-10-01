@@ -18,7 +18,7 @@ const ORDER_STATUSES = ['Pending', 'Packed', 'Shipped', 'Out for Delivery', 'Del
 
 // ------------------------------------------------------------
 // POST /api/orders (auth required)
-// Body: { items: [{ productId, qty }], address: {...}, paymentMethod }
+// Body: { items, address, paymentMethod, paymentDetails }
 // Server-side computes: prices, tax, delivery, total
 // ------------------------------------------------------------
 router.post(
@@ -39,7 +39,12 @@ router.post(
                 });
             }
 
-            const { items, address, paymentMethod = 'COD' } = req.body;
+            const {
+                items,
+                address,
+                paymentMethod = 'COD',
+                paymentDetails = {}
+            } = req.body;
 
             // ---- FETCH PRODUCTS FROM DB (never trust client prices) ----
             const orderItems = [];
@@ -60,7 +65,6 @@ router.post(
                 const product = productDoc.data();
                 const qty = parseInt(item.qty) || 1;
 
-                // Check stock
                 if (product.stock < qty) {
                     return res.status(400).json({
                         status: 'error',
@@ -93,7 +97,7 @@ router.post(
                 });
             }
 
-            // ---- TRANSPARENT PRICING (Gen-Z feature #3) ----
+            // ---- TRANSPARENT PRICING ----
             const grandTotal = itemsTotal + totalDeliveryFee + totalTax;
             const savings = itemsOriginalTotal - itemsTotal;
 
@@ -108,6 +112,34 @@ router.post(
                 freeDeliveryOver: 999,
             };
 
+            // ---- SANITIZE paymentDetails ----
+            // Only keep safe fields, don't trust client for anything critical
+            const cleanPaymentDetails = {
+                method: paymentMethod,
+            };
+
+            if (paymentMethod === 'COD') {
+                // Delivery date + time slot for COD
+                if (paymentDetails.deliveryDate) {
+                    cleanPaymentDetails.deliveryDate = String(paymentDetails.deliveryDate);
+                }
+                if (paymentDetails.deliverySlot) {
+                    cleanPaymentDetails.deliverySlot = String(paymentDetails.deliverySlot);
+                }
+            } else if (paymentMethod === 'Card') {
+                // Never store full card numbers — only last 4
+                if (paymentDetails.cardLast4) {
+                    cleanPaymentDetails.cardLast4 = String(paymentDetails.cardLast4).slice(-4);
+                }
+                if (paymentDetails.cardholderName) {
+                    cleanPaymentDetails.cardholderName = String(paymentDetails.cardholderName);
+                }
+            } else if (paymentMethod === 'UPI') {
+                if (paymentDetails.upiId) {
+                    cleanPaymentDetails.upiId = String(paymentDetails.upiId);
+                }
+            }
+
             // ---- CREATE ORDER ----
             const newOrder = {
                 userId: req.user.id,
@@ -117,12 +149,15 @@ router.post(
                 pricing,
                 address,
                 paymentMethod,
+                paymentDetails: cleanPaymentDetails,
                 status: 'Pending',
                 timeline: [
                     { status: 'Pending', at: new Date().toISOString(), note: 'Order placed' }
                 ],
                 deliveryAgent: null,
-                estimatedDelivery: new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(),
+                estimatedDelivery: cleanPaymentDetails.deliveryDate
+                    ? new Date(cleanPaymentDetails.deliveryDate).toISOString()
+                    : new Date(Date.now() + 3 * 24 * 60 * 60 * 1000).toISOString(),
                 createdAt: new Date().toISOString(),
             };
 
@@ -155,7 +190,6 @@ router.post(
 
 // ------------------------------------------------------------
 // GET /api/orders/my (auth required)
-// Get current user's orders
 // ------------------------------------------------------------
 router.get('/my', requireAuth, async (req, res) => {
     try {
@@ -164,8 +198,6 @@ router.get('/my', requireAuth, async (req, res) => {
             .get();
 
         const orders = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
-
-        // Sort newest first
         orders.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
         return res.json({
@@ -184,36 +216,25 @@ router.get('/my', requireAuth, async (req, res) => {
 
 // ------------------------------------------------------------
 // GET /api/orders (admin only)
-// Get all orders with optional filters
-// Query: status, userId, dateFrom, dateTo
 // ------------------------------------------------------------
 router.get('/', requireAuth, requireAdmin, async (req, res) => {
     try {
         const snapshot = await ORDERS.get();
         let orders = snapshot.docs.map(doc => ({ id: doc.id, ...doc.data() }));
 
-        // ---- FILTERS ----
         const { status, userId, dateFrom, dateTo } = req.query;
 
-        if (status) {
-            orders = orders.filter(o => o.status === status);
-        }
-
-        if (userId) {
-            orders = orders.filter(o => o.userId === userId);
-        }
-
+        if (status) orders = orders.filter(o => o.status === status);
+        if (userId) orders = orders.filter(o => o.userId === userId);
         if (dateFrom) {
             const from = new Date(dateFrom).getTime();
             orders = orders.filter(o => new Date(o.createdAt).getTime() >= from);
         }
-
         if (dateTo) {
-            const to = new Date(dateTo).getTime() + 24 * 60 * 60 * 1000; // include the day
+            const to = new Date(dateTo).getTime() + 24 * 60 * 60 * 1000;
             orders = orders.filter(o => new Date(o.createdAt).getTime() <= to);
         }
 
-        // Sort newest first
         orders.sort((a, b) => new Date(b.createdAt) - new Date(a.createdAt));
 
         return res.json({
@@ -232,7 +253,6 @@ router.get('/', requireAuth, requireAdmin, async (req, res) => {
 
 // ------------------------------------------------------------
 // GET /api/orders/:id (auth required)
-// Get single order (user can only see their own, admin sees all)
 // ------------------------------------------------------------
 router.get('/:id', requireAuth, async (req, res) => {
     try {
@@ -248,7 +268,6 @@ router.get('/:id', requireAuth, async (req, res) => {
 
         const order = { id: doc.id, ...doc.data() };
 
-        // Non-admin users can only view their own orders
         if (req.user.role !== 'admin' && order.userId !== req.user.id) {
             return res.status(403).json({
                 status: 'error',
@@ -271,7 +290,6 @@ router.get('/:id', requireAuth, async (req, res) => {
 
 // ------------------------------------------------------------
 // PUT /api/orders/:id/status (admin only)
-// Body: { status, note }
 // ------------------------------------------------------------
 router.put(
     '/:id/status',
@@ -329,7 +347,6 @@ router.put(
 
 // ------------------------------------------------------------
 // PUT /api/orders/:id/tracking (admin only)
-// Body: { deliveryAgent: { name, phone }, estimatedDelivery }
 // ------------------------------------------------------------
 router.put('/:id/tracking', requireAuth, requireAdmin, async (req, res) => {
     try {
