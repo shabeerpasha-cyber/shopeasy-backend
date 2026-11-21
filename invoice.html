@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Invoice — ShopEasy</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-theme.css">
+    <style>
+        body { background: #f4f4f5 !important; }
+        .invoice-container {
+            max-width: 800px;
+            margin: 40px auto;
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 48px;
+            box-shadow: 0 20px 60px -20px rgba(0,0,0,0.15);
+            color: #18181b;
+        }
+
+        .invoice-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            padding-bottom: 24px;
+            border-bottom: 2px solid #f4f4f5;
+            margin-bottom: 32px;
+        }
+
+        .invoice-logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 22px;
+            font-weight: 800;
+            color: #18181b;
+        }
+
+        .invoice-logo-text-shop { color: #18181b; }
+        .invoice-logo-text-easy { color: #ff6b35; }
+
+        .invoice-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: #18181b;
+            margin: 0;
+            text-align: right;
+        }
+
+        .invoice-meta {
+            text-align: right;
+            font-size: 13px;
+            color: #71717a;
+            margin-top: 6px;
+        }
+
+        .invoice-gst {
+            background: #fef3c7;
+            border: 1px solid #fbbf24;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 12px;
+            color: #92400e;
+            display: inline-block;
+            margin-top: 10px;
+            font-weight: 600;
+        }
+
+        .invoice-parties {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 32px;
+            margin-bottom: 32px;
+        }
+
+        .invoice-parties h3 {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            color: #71717a;
+            margin: 0 0 10px 0;
+            font-weight: 700;
+        }
+
+        .invoice-parties p {
+            margin: 4px 0;
+            color: #18181b;
+            font-size: 14px;
+            line-height: 1.5;
+        }
+
+        .invoice-parties p strong {
+            color: #0a0a0f;
+            font-weight: 700;
+        }
+
+        .invoice-items {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 24px;
+        }
+
+        .invoice-items thead {
+            background: #18181b;
+        }
+
+        .invoice-items th {
+            color: #ffffff;
+            font-size: 12px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            padding: 14px 16px;
+            text-align: left;
+        }
+
+        .invoice-items th:last-child { text-align: right; }
+        .invoice-items th:nth-child(3),
+        .invoice-items th:nth-child(4) { text-align: right; }
+
+        .invoice-items td {
+            padding: 14px 16px;
+            border-bottom: 1px solid #f4f4f5;
+            color: #18181b;
+            font-size: 14px;
+        }
+
+        .invoice-items td:last-child,
+        .invoice-items td:nth-child(3),
+        .invoice-items td:nth-child(4) {
+            text-align: right;
+            font-weight: 600;
+        }
+
+        .invoice-items tbody tr:hover { background: #fafafa; }
+
+        .invoice-totals {
+            max-width: 320px;
+            margin-left: auto;
+            margin-bottom: 32px;
+        }
+
+        .invoice-totals .row {
+            display: flex;
+            justify-content: space-between;
+            padding: 10px 0;
+            font-size: 14px;
+            color: #52525b;
+        }
+
+        .invoice-totals .row.grand {
+            padding-top: 16px;
+            margin-top: 8px;
+            border-top: 2px solid #18181b;
+            font-size: 20px;
+            font-weight: 800;
+            color: #18181b;
+        }
+
+        .invoice-totals .row.grand span:last-child {
+            color: #10b981;
+        }
+
+        .invoice-footer {
+            text-align: center;
+            padding-top: 24px;
+            border-top: 1px solid #f4f4f5;
+            font-size: 12px;
+            color: #71717a;
+            line-height: 1.6;
+        }
+
+        .invoice-footer .thank-you {
+            font-size: 16px;
+            font-weight: 700;
+            color: #18181b;
+            margin-bottom: 8px;
+        }
+
+        .invoice-actions {
+            max-width: 800px;
+            margin: 24px auto 0;
+            display: flex;
+            gap: 12px;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        .invoice-actions button,
+        .invoice-actions a {
+            padding: 12px 24px;
+            border-radius: 999px;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            text-decoration: none;
+            border: none;
+            transition: all 0.2s;
+        }
+
+        .btn-print {
+            background: #18181b;
+            color: #ffffff;
+        }
+
+        .btn-print:hover { background: #27272a; transform: translateY(-1px); }
+
+        .btn-back {
+            background: transparent;
+            color: #18181b;
+            border: 1px solid #d4d4d8;
+        }
+
+        .btn-back:hover { background: #f4f4f5; }
+
+        .watermark {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%) rotate(-30deg);
+            font-size: 100px;
+            font-weight: 900;
+            color: rgba(255, 107, 53, 0.04);
+            pointer-events: none;
+            z-index: 0;
+            white-space: nowrap;
+        }
+
+        @media print {
+            body { background: #fff !important; }
+            .invoice-actions { display: none !important; }
+            .invoice-container { box-shadow: none; margin: 0; padding: 24px; }
+        }
+
+        @media (max-width: 700px) {
+            .invoice-container { margin: 16px; padding: 24px; }
+            .invoice-header { flex-direction: column; }
+            .invoice-parties { grid-template-columns: 1fr; gap: 20px; }
+            .invoice-items th, .invoice-items td { padding: 10px 8px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body class="dark-theme" style="background:#f4f4f5 !important;">
+
+    <div class="invoice-container" id="invoiceContainer" style="position:relative;overflow:hidden;">
+        <div class="watermark">ShopEasy</div>
+
+        <div style="position:relative;z-index:1;">
+            <!-- HEADER -->
+            <div class="invoice-header">
+                <div>
+                    <div class="invoice-logo">
+                        <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" width="180" height="45">
+                            <defs>
+                                <linearGradient id="bagGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                                    <stop offset="0%" style="stop-color:#ff6b35"/>
+                                    <stop offset="100%" style="stop-color:#ef4444"/>
+                                </linearGradient>
+                            </defs>
+                            <rect x="8" y="18" width="36" height="34" rx="6" fill="url(#bagGrad)"/>
+                            <path d="M 18 18 Q 18 8 26 8 Q 34 8 34 18" stroke="url(#bagGrad)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+                            <path d="M 26 28 L 28 33 L 33 34 L 28 36 L 26 41 L 24 36 L 19 34 L 24 33 Z" fill="#ffffff"/>
+                            <text x="56" y="42" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#18181b">Shop</text>
+                            <text x="118" y="42" font-family="Inter, sans-serif" font-size="24" font-weight="800" fill="#ff6b35">Easy</text>
+                        </svg>
+                    </div>
+                    <p style="font-size:12px;color:#71717a;margin-top:8px;">
+                        Curated essentials for modern living
+                    </p>
+                </div>
+                <div>
+                    <h1 class="invoice-title">INVOICE</h1>
+                    <div class="invoice-meta" id="invoiceMeta">Loading...</div>
+                    <div class="invoice-gst">
+                        GSTIN: 27AABCU9603R1ZM
+                    </div>
+                </div>
+            </div>
+
+            <!-- PARTIES -->
+            <div class="invoice-parties">
+                <div>
+                    <h3>Billed To</h3>
+                    <p><strong id="customerName">—</strong></p>
+                    <p id="customerPhone">—</p>
+                    <p id="customerAddress">—</p>
+                </div>
+                <div>
+                    <h3>From</h3>
+                    <p><strong>ShopEasy Pvt. Ltd.</strong></p>
+                    <p>ShopEasy Warehouse</p>
+                    <p>Mumbai, Maharashtra, 400001</p>
+                    <p>support@shopeasy.com</p>
+                </div>
+            </div>
+
+            <!-- ITEMS -->
+            <table class="invoice-items">
+                <thead>
+                    <tr>
+                        <th>Item</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Subtotal</th>
+                    </tr>
+                </thead>
+                <tbody id="invoiceItems">
+                    <tr><td colspan="4" style="text-align:center;padding:30px;color:#71717a;">Loading items...</td></tr>
+                </tbody>
+            </table>
+
+            <!-- TOTALS -->
+            <div class="invoice-totals">
+                <div class="row">
+                    <span>Subtotal</span>
+                    <span id="subtotal">₹0</span>
+                </div>
+                <div class="row">
+                    <span>Delivery Fee</span>
+                    <span id="deliveryFee">₹0</span>
+                </div>
+                <div class="row">
+                    <span>CGST (9%)</span>
+                    <span id="cgst">₹0</span>
+                </div>
+                <div class="row">
+                    <span>SGST (9%)</span>
+                    <span id="sgst">₹0</span>
+                </div>
+                <div class="row grand">
+                    <span>Grand Total</span>
+                    <span id="grandTotal">₹0</span>
+                </div>
+            </div>
+
+            <!-- FOOTER -->
+            <div class="invoice-footer">
+                <div class="thank-you">Thank you for shopping with ShopEasy! 🛍️</div>
+                <p>This is a computer-generated invoice. No signature required.</p>
+                <p>For queries: support@shopeasy.com · shop Easy © 2025</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- ACTIONS -->
+    <div class="invoice-actions">
+        <button class="btn-print" onclick="window.print()">🖨️ Print / Save as PDF</button>
+        <a class="btn-back" href="orders.html">← Back to Orders</a>
+    </div>
+
+    <script src="js/api.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/invoice.js"></script>
+</body>
+</html>

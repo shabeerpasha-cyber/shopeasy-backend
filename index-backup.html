@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEasy — Curated Essentials for Modern Living</title>
+    <meta name="description" content="Thoughtfully selected products, delivered to your door.">
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- ROTATING PROMO BANNER -->
+    <div class="promo-banner" id="promoBanner"></div>
+
+    <header>
+        <nav class="navbar" id="navbar"></nav>
+    </header>
+
+    <!-- TRUST BAR -->
+    <div class="trust-bar">
+        <div class="trust-bar-inner">
+            <div class="trust-item"><span class="icon">🚚</span> Free Shipping over ₹499</div>
+            <div class="trust-item"><span class="icon">🔄</span> 30-Day Easy Returns</div>
+            <div class="trust-item"><span class="icon">🔒</span> 100% Secure Checkout</div>
+            <div class="trust-item"><span class="icon">⭐</span> 10,000+ Happy Customers</div>
+        </div>
+    </div>
+
+    <main>
+
+        <!-- HERO -->
+        <section class="hero">
+            <h1>Curated essentials<br>for modern living.</h1>
+            <p>Thoughtfully selected products, delivered to your door. Discover quality without the clutter.</p>
+            <a href="products.html" class="btn">Browse Collection →</a>
+        </section>
+
+        <!-- MARQUEE -->
+        <div class="marquee">
+            <div class="marquee-track" id="marqueeTrack"></div>
+        </div>
+
+        <!-- CATEGORIES -->
+        <section class="section reveal">
+            <div class="section-head">
+                <h2>Shop by category</h2>
+                <a href="products.html">View all →</a>
+            </div>
+            <div class="category-strip" id="categoryStrip"></div>
+        </section>
+
+        <!-- WHY SHOPEASY -->
+        <section class="why-us reveal">
+            <div class="why-us-head">
+                <h2>Why ShopEasy?</h2>
+                <p>We're not another online store. We're your curated shopping companion.</p>
+            </div>
+            <div class="why-grid">
+                <div class="why-card reveal" style="--i: 0">
+                    <div class="why-icon">🎯</div>
+                    <h3>Handpicked Products</h3>
+                    <p>Every item is reviewed by our team before it makes the cut.</p>
+                </div>
+                <div class="why-card reveal" style="--i: 1">
+                    <div class="why-icon">⚡</div>
+                    <h3>Lightning Delivery</h3>
+                    <p>Most orders arrive within 3 days. Tracking included on every order.</p>
+                </div>
+                <div class="why-card reveal" style="--i: 2">
+                    <div class="why-icon">💎</div>
+                    <h3>Premium Quality</h3>
+                    <p>Only high-rated, verified products. No compromises on quality.</p>
+                </div>
+                <div class="why-card reveal" style="--i: 3">
+                    <div class="why-icon">🤝</div>
+                    <h3>No-Questions Returns</h3>
+                    <p>Not happy? Return it within 30 days for a full refund.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- TRENDING -->
+        <section class="section reveal">
+            <div class="section-head">
+                <h2>Trending now</h2>
+                <a href="products.html?sort=rating">View all →</a>
+            </div>
+            <div class="product-grid" id="trendingGrid"></div>
+        </section>
+
+        <!-- TESTIMONIALS -->
+        <section class="testimonials reveal">
+            <div class="testimonials-head">
+                <h2>Loved by 10,000+ customers</h2>
+                <p>Real reviews from real shoppers.</p>
+            </div>
+            <div class="testimonial-grid">
+                <div class="testimonial-card reveal" style="--i: 0">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"The quality is genuinely better than I expected. Delivery was fast, packaging was beautiful. ShopEasy is now my go-to for gifting."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">A</div>
+                        <div class="testimonial-info">
+                            <div class="name">Ananya Sharma</div>
+                            <div class="role">Verified Buyer</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal" style="--i: 1">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"I ordered 5 items on a Monday and had them by Wednesday. Customer support is responsive and genuinely helpful. Highly recommended."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">R</div>
+                        <div class="testimonial-info">
+                            <div class="name">Rohan Mehta</div>
+                            <div class="role">Verified Buyer</div>
+                        </div>
+                    </div>
+                </div>
+                <div class="testimonial-card reveal" style="--i: 2">
+                    <div class="testimonial-stars">★★★★★</div>
+                    <p class="testimonial-text">"Best online shopping experience I've had. The website is clean, checkout is quick, and I love that I can track my delivery live. 10/10."</p>
+                    <div class="testimonial-author">
+                        <div class="testimonial-avatar">P</div>
+                        <div class="testimonial-info">
+                            <div class="name">Priya Kapoor</div>
+                            <div class="role">Verified Buyer</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- NEW ARRIVALS -->
+        <section class="section reveal">
+            <div class="section-head">
+                <h2>New arrivals</h2>
+                <a href="products.html?sort=newest">View all →</a>
+            </div>
+            <div class="product-grid" id="newGrid"></div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Made with ♥ — ShopEasy © 2025</p>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/reveal.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/vibe.js"></script>
+
+</body>
+</html>

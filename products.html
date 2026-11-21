@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>All Products — ShopEasy</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-theme.css">
+</head>
+<body class="dark-theme">
+<div class="promo-banner" id="promoBanner"></div>
+    <header>
+        <nav class="navbar" id="navbar"></nav>
+    </header>
+<div class="trust-bar">
+    <div class="trust-bar-inner">
+        <div class="trust-item"><span class="icon">🚚</span> Free Shipping over ₹499</div>
+        <div class="trust-item"><span class="icon">🔄</span> 30-Day Returns</div>
+        <div class="trust-item"><span class="icon">🔒</span> Secure Checkout</div>
+        <div class="trust-item"><span class="icon">⭐</span> 10,000+ Customers</div>
+    </div>
+</div>
+    <main>
+
+        <div class="breadcrumbs">
+            <a href="index.html">Home</a><span>/</span>Products
+        </div>
+
+        <h1 class="section-title" style="font-size:32px;margin-bottom:24px;">All Products</h1>
+
+        <div class="products-layout">
+
+            <!-- FILTERS SIDEBAR -->
+            <aside class="filters">
+                <div class="filter-group">
+                    <div class="filter-title">Search</div>
+                    <input type="text" id="filterSearch" placeholder="Filter products..."
+                           style="width:100%;padding:10px 12px;border:1px solid var(--border);border-radius:var(--r-sm);font-size:14px;">
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-title">Category</div>
+                    <div id="filterCategories"></div>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-title">Price</div>
+                    <label class="filter-option">
+                        <input type="radio" name="price" value="" checked>
+                        <span>All prices</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="price" value="0-500">
+                        <span>Under ₹500</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="price" value="500-2000">
+                        <span>₹500 – ₹2,000</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="price" value="2000-10000">
+                        <span>₹2,000 – ₹10,000</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="price" value="10000-999999">
+                        <span>₹10,000+</span>
+                    </label>
+                </div>
+
+                <div class="filter-group">
+                    <div class="filter-title">Rating</div>
+                    <label class="filter-option">
+                        <input type="radio" name="rating" value="" checked>
+                        <span>Any rating</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="rating" value="4.5">
+                        <span>★ 4.5 & above</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="rating" value="4">
+                        <span>★ 4.0 & above</span>
+                    </label>
+                    <label class="filter-option">
+                        <input type="radio" name="rating" value="3.5">
+                        <span>★ 3.5 & above</span>
+                    </label>
+                </div>
+
+                <button class="btn btn-outline btn-block btn-sm" id="clearFilters">Clear all</button>
+            </aside>
+
+            <!-- MAIN CONTENT -->
+            <div>
+
+                <div class="products-toolbar">
+                    <div class="products-count" id="productsCount">
+                        <strong>0</strong> products
+                    </div>
+                    <select id="sortSelect">
+                        <option value="popular">Popularity</option>
+                        <option value="price-asc">Price: Low to High</option>
+                        <option value="price-desc">Price: High to Low</option>
+                        <option value="rating">Top rated</option>
+                        <option value="newest">Newest first</option>
+                        <option value="discount">Biggest discount</option>
+                    </select>
+                </div>
+
+                <div class="active-filters" id="activeFilters"></div>
+
+                <div class="product-grid" id="productsGrid"></div>
+
+            </div>
+
+        </div>
+
+    </main>
+
+    <footer>
+        <p>Made with ♥ — ShopEasy © 2025</p>
+    </footer>
+    <script src="js/api.js"></script>  
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/products.js"></script>
+<script src="js/vibe.js"></script>
+</body>
+</html>

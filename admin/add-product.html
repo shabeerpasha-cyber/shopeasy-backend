@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Product — Admin</title>
+    <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+
+    <header>
+        <nav class="navbar" id="navbar"></nav>
+    </header>
+
+    <main>
+        <div class="breadcrumbs">
+            <a href="index.html">Admin</a><span>/</span>
+            <span id="pageTitle">Add Product</span>
+        </div>
+
+        <div class="form-container" style="max-width:600px;">
+            <h2 id="formTitle">Add New Product</h2>
+            <p class="subtitle">Fill in the details below. All fields except description are required.</p>
+
+            <form id="productForm">
+                <div class="form-group">
+                    <label>Product Name *</label>
+                    <input type="text" id="name" placeholder="e.g. Nike Air Max" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Description</label>
+                    <textarea id="description" rows="3" placeholder="Short description of the product..."></textarea>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                    <div class="form-group">
+                        <label>Current Price (₹) *</label>
+                        <input type="number" id="price" step="0.01" min="0" placeholder="2999" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Original Price (₹) *</label>
+                        <input type="number" id="originalPrice" step="0.01" min="0" placeholder="4999" required>
+                    </div>
+                </div>
+
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                    <div class="form-group">
+                        <label>Stock *</label>
+                        <input type="number" id="stock" min="0" placeholder="20" required>
+                    </div>
+                    <div class="form-group">
+                        <label>Category *</label>
+                        <select id="category" required></select>
+                    </div>
+                </div>
+
+                <div class="form-group">
+                    <label>Image (Emoji)</label>
+                    <input type="text" id="image" value="📦" maxlength="4" placeholder="📦">
+                    <p style="font-size:12px;color:var(--text-3);margin-top:6px;">Paste any emoji to represent the product</p>
+                </div>
+
+                <div id="errorBox"></div>
+
+                <div style="display:flex;gap:12px;margin-top:24px;">
+                    <a href="index.html" class="btn btn-outline" style="flex:1;">Cancel</a>
+                    <button type="submit" class="btn" style="flex:2;">Save Product</button>
+                </div>
+            </form>
+        </div>
+    </main>
+
+    <footer>
+        <p>Made with ♥ — ShopEasy © 2025</p>
+    </footer>
+
+    <script src="../js/api.js"></script>
+<script src="../js/data.js"></script>
+<script src="../js/app.js"></script>
+<script src="../js/admin.js"></script>
+</body>
+</html>

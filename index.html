@@ -1,0 +1,204 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ShopEasy — Feel Every Moment</title>
+    <meta name="description" content="Premium products. Iconic design. Unmatched quality.">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dark-theme.css">
+</head>
+<body class="dark-theme">
+
+    <!-- ============ DARK NAVBAR ============ -->
+    <header class="dark-nav">
+        <div class="dark-nav-inner">
+            <a href="index.html" class="dark-logo" style="display:flex;align-items:center;gap:8px;text-decoration:none;">
+    <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 240 60" width="160" height="40" style="display:block;">
+        <defs>
+            <linearGradient id="bagGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+                <stop offset="0%" style="stop-color:#ff6b35;stop-opacity:1" />
+                <stop offset="100%" style="stop-color:#ef4444;stop-opacity:1" />
+            </linearGradient>
+        </defs>
+        <rect x="8" y="18" width="36" height="34" rx="6" fill="url(#bagGrad)"/>
+        <path d="M 18 18 Q 18 8 26 8 Q 34 8 34 18" stroke="url(#bagGrad)" stroke-width="3.5" fill="none" stroke-linecap="round"/>
+        <path d="M 26 28 L 28 33 L 33 34 L 28 36 L 26 41 L 24 36 L 19 34 L 24 33 Z" fill="#ffffff"/>
+        <text x="56" y="42" font-family="Inter, -apple-system, sans-serif" font-size="24" font-weight="800" fill="#ffffff" letter-spacing="-0.5">Shop</text>
+        <text x="118" y="42" font-family="Inter, -apple-system, sans-serif" font-size="24" font-weight="800" fill="#ff6b35" letter-spacing="-0.5">Easy</text>
+    </svg>
+</a>
+
+            <div class="dark-search">
+                <span class="search-icon">🔍</span>
+                <input type="text" placeholder="Search for products, brands and more…" id="navSearch">
+            </div>
+
+            <nav class="dark-nav-links">
+                <a href="products.html">Products ▾</a>
+                <a href="orders.html">Orders</a>
+                <a href="login.html" class="nav-login">👤 Login</a>
+                <a href="cart.html" class="nav-cart">
+                    🛒 Cart
+                    <span class="cart-count" id="cartCount">0</span>
+                </a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- ============ HERO CAROUSEL ============ -->
+    <section class="hero-carousel" id="heroCarousel">
+        <div class="hero-slides" id="heroSlides">
+            <div class="hero-slide-loading">
+                <div class="skeleton" style="width:60%;height:300px;border-radius:20px;margin:auto;"></div>
+            </div>
+        </div>
+
+        <!-- Arrows -->
+        <button class="hero-arrow hero-arrow-prev" id="heroPrev" aria-label="Previous">‹</button>
+        <button class="hero-arrow hero-arrow-next" id="heroNext" aria-label="Next">›</button>
+
+        <!-- Dots -->
+        <div class="hero-dots-nav" id="heroDotsNav"></div>
+    </section>
+
+    <!-- ============ CATEGORY PILL BAR ============ -->
+    <section class="category-bar-wrap">
+        <div class="category-bar" id="categoryStrip">
+            <!-- Populated by home.js -->
+        </div>
+    </section>
+
+    <!-- ============ TRUST ROW ============ -->
+    <section class="trust-row">
+        <div class="trust-row-inner">
+            <div class="trust-item-new">
+                <span class="trust-icon-new">🚚</span>
+                <div>
+                    <div class="trust-title-new">Free Delivery</div>
+                    <div class="trust-sub-new">on orders above ₹499</div>
+                </div>
+            </div>
+            <div class="trust-item-new">
+                <span class="trust-icon-new">📦</span>
+                <div>
+                    <div class="trust-title-new">Easy Returns</div>
+                    <div class="trust-sub-new">7-day hassle-free returns</div>
+                </div>
+            </div>
+            <div class="trust-item-new">
+                <span class="trust-icon-new">🔒</span>
+                <div>
+                    <div class="trust-title-new">Secure Payments</div>
+                    <div class="trust-sub-new">100% safe & secure</div>
+                </div>
+            </div>
+            <div class="trust-item-new">
+                <span class="trust-icon-new">💎</span>
+                <div>
+                    <div class="trust-title-new">Best Deals</div>
+                    <div class="trust-sub-new">Save more every day</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ HOT DEALS ============ -->
+    <section class="dark-section">
+        <div class="dark-section-head">
+            <div>
+                <h2><span class="flame">🔥</span> Today's Hot Deals</h2>
+                <p class="section-sub">Lowest prices, limited time</p>
+            </div>
+            <a href="products.html?sort=price-asc" class="view-all-btn">
+                View All <span>→</span>
+            </a>
+        </div>
+
+        <div class="product-grid-dark" id="hotDealsGrid">
+            <!-- Populated by home.js -->
+        </div>
+    </section>
+
+    <!-- ============ MARKETING BANNER ============ -->
+    <section class="promo-banner-block">
+        <div class="promo-banner-inner">
+            <div class="promo-banner-text">
+                <span class="promo-tag">LIMITED TIME</span>
+                <h3>Free shipping on all orders over ₹499</h3>
+                <p>Plus 30-day easy returns. Shop worry-free.</p>
+            </div>
+            <a href="products.html" class="promo-banner-cta">
+                Shop Now <span>→</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- ============ CUSTOMER REVIEWS ============ -->
+    <section class="testimonials reveal">
+        <div class="testimonials-head">
+            <h2>Loved by 10,000+ customers</h2>
+            <p>Real reviews from real shoppers.</p>
+        </div>
+        <div class="testimonial-grid">
+            <div class="testimonial-card reveal" style="--i: 0">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"The quality is genuinely better than I expected. Delivery was fast, packaging was beautiful. ShopEasy is now my go-to for gifting."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">A</div>
+                    <div class="testimonial-info">
+                        <div class="name">Ananya Sharma</div>
+                        <div class="role">Verified Buyer</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal" style="--i: 1">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"I ordered 5 items on a Monday and had them by Wednesday. Customer support is responsive and genuinely helpful. Highly recommended."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">R</div>
+                    <div class="testimonial-info">
+                        <div class="name">Rohan Mehta</div>
+                        <div class="role">Verified Buyer</div>
+                    </div>
+                </div>
+            </div>
+            <div class="testimonial-card reveal" style="--i: 2">
+                <div class="testimonial-stars">★★★★★</div>
+                <p class="testimonial-text">"Best online shopping experience I've had. The website is clean, checkout is quick, and I love that I can track my delivery live. 10/10."</p>
+                <div class="testimonial-author">
+                    <div class="testimonial-avatar">P</div>
+                    <div class="testimonial-info">
+                        <div class="name">Priya Kapoor</div>
+                        <div class="role">Verified Buyer</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============ DARK FOOTER ============ -->
+    <footer class="dark-footer">
+        <div class="dark-footer-inner">
+            <div class="footer-brand">
+                <span class="logo-icon">🛍️</span>
+                <span>ShopEasy</span>
+            </div>
+            <p class="footer-tagline">Curated essentials for modern living.</p>
+            <p class="footer-copy">Made with ♥ — ShopEasy © 2025</p>
+        </div>
+    </footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/data.js"></script>
+    <script src="js/app.js"></script>
+    <script src="js/reveal.js"></script>
+    <script src="js/home.js"></script>
+    <script src="js/hero.js"></script>
+    <script src="js/vibe.js"></script>
+
+</body>
+</html>
